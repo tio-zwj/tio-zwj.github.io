@@ -535,12 +535,13 @@ a:hover {
   font-weight: 700;
 }
 
-.avatar-pi {
+.pi-photo-thumb {
   width: 90px;
   height: 90px;
-  font-size: 1.6rem;
+  object-fit: cover;
+  border-radius: 50%;
   flex-shrink: 0;
-  background: var(--color-gold-dark);
+  box-shadow: var(--shadow-sm);
 }
 
 .member-card h4,

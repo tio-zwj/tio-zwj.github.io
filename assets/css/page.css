@@ -18,11 +18,11 @@
   flex-shrink: 0;
 }
 
-.avatar-pi-large {
+.pi-photo-img {
   width: 132px;
   height: 132px;
-  font-size: 2.6rem;
-  background: var(--color-gold-dark);
+  object-fit: cover;
+  border-radius: 50%;
   box-shadow: var(--shadow-md);
 }
 
