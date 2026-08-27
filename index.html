@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TIO Lab — Theory of Intelligent Optimization. We work on the theoretical analysis and design of evolutionary algorithms.">
+  <title>TIO Lab | Theory of Intelligent Optimization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="#" class="logo-link">
+        <span class="logo-text">TIO</span>
+        <span class="logo-sub">Theory of Intelligent Optimization</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-logo">
+          <img src="assets/images/tio-logo.png" alt="TIO Lab Logo">
+        </div>
+        <h1>Theory of Intelligent Optimization Lab</h1>
+        <p class="hero-tagline">智能优化理论实验室</p>
+        <p class="hero-desc">
+          We investigate the theoretical foundations of evolutionary computation and black-box optimization,
+          with a special emphasis on rigorous runtime analysis and the design of efficient algorithms.
+        </p>
+        <div class="hero-meta">
+          <span>Harbin Institute of Technology, Shenzhen</span>
+          <span class="sep">·</span>
+          <span>Department of Computer Science and Technology</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#research" class="btn btn-primary">Explore Research</a>
+          <a href="#publications" class="btn btn-secondary">View Publications</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>About the Lab</h2>
+          <p>Bridging theory and practice in evolutionary computation.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              The <strong>Theory of Intelligent Optimization (TIO)</strong> lab studies the theoretical underpinnings
+              of evolutionary algorithms and related black-box optimization methods. Compared with the wide practical
+              success of these algorithms, their theoretical understanding still lags behind. Our goal is to close
+              that gap through rigorous runtime analysis, approximation guarantees, and principled algorithm design.
+            </p>
+            <p>
+              We also maintain an active interest in parallel optimization and high-performance computing,
+              especially algorithms and systems developed for the Sunway TaihuLight Supercomputer.
+            </p>
+          </div>
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <strong> runtime analysis</strong>
+              <span>Rigorous worst-case and average-case running time bounds for EAs.</span>
+            </div>
+            <div class="highlight-card">
+              <strong> multi-objective EAs</strong>
+              <span>Approximation guarantees for NSGA-II, NSGA-III, SMS-EMOA, and more.</span>
+            </div>
+            <div class="highlight-card">
+              <strong> parallel & HPC</strong>
+              <span>Scalable optimization algorithms on heterogeneous supercomputers.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <div class="section-header">
+          <h2>Research Directions</h2>
+          <p>Three core threads of our current work.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="research-icon" aria-hidden="true">τ</div>
+            <h3>Runtime Analysis of EAs</h3>
+            <p>
+              We prove precise time bounds that explain when, why, and how fast evolutionary algorithms
+              find optimal or approximate solutions. This includes elitist and non-elitist algorithms,
+              mutation-only and crossover-based EAs, and algorithms with dynamic parameter choices.
+            </p>
+          </article>
+          <article class="research-card">
+            <div class="research-icon" aria-hidden="true">Π</div>
+            <h3>Multi-Objective Optimization Theory</h3>
+            <p>
+              We develop approximation guarantees for popular multi-objective evolutionary algorithms
+              such as NSGA-II, NSGA-III, and SMS-EMOA, clarifying their strengths and limitations on
+              combinatorial and continuous problems.
+            </p>
+          </article>
+          <article class="research-card">
+            <div class="research-icon" aria-hidden="true">∑</div>
+            <h3>Parallel & High-Performance Optimization</h3>
+            <p>
+              We design and analyze parallel optimization algorithms, including work carried out on the
+              Sunway TaihuLight Supercomputer, with the aim of scaling black-box search to large
+              computational resources.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-header">
+          <h2>Selected Publications</h2>
+          <p>Recent work from the lab. For a full list, please see
+            <a href="https://zhengwj13.github.io" target="_blank" rel="noopener">Weijie Zheng's personal page</a>.
+          </p>
+        </div>
+        <ol class="publication-list">
+          <li>
+            <span class="pub-title">Approximation guarantees for the Non-Dominated Sorting Genetic Algorithm II (NSGA-II)</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">IEEE TEVC</span> 2025</span>
+            <a class="pub-link" href="https://doi.org/10.1109/TEVC.2024.3402996" target="_blank" rel="noopener">DOI</a>
+          </li>
+          <li>
+            <span class="pub-title">Why Popular MOEAs are Popular: Proven Advantages in Approximating the Pareto Front</span>
+            <span class="pub-authors">M. Li, Q. Zhang, W. Zheng, and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">NeurIPS</span> 2025</span>
+          </li>
+          <li>
+            <span class="pub-title">Scalable speed-ups for the SMS-EMOA from a simple aging strategy</span>
+            <span class="pub-authors">M. Li, W. Zheng, and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">IJCAI</span> 2025</span>
+            <a class="pub-link" href="https://www.ijcai.org/proceedings/2025/988" target="_blank" rel="noopener">Link</a>
+          </li>
+          <li>
+            <span class="pub-title">The first theoretical approximation guarantees for the non-dominated sorting genetic algorithm III (NSGA-III)</span>
+            <span class="pub-authors">R. Deng, W. Zheng, and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">IJCAI</span> 2025</span>
+            <a class="pub-link" href="https://doi.org/10.24963/ijcai.2025/986" target="_blank" rel="noopener">DOI</a>
+          </li>
+          <li>
+            <span class="pub-title">Runtime analysis for the NSGA-II: proving, quantifying, and explaining the inefficiency for many objectives</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">IEEE TEVC</span> 2024</span>
+            <a class="pub-link" href="https://doi.org/10.1109/TEVC.2023.3320278" target="_blank" rel="noopener">DOI</a>
+          </li>
+          <li>
+            <span class="pub-title">Choosing the right algorithm with hints from complexity theory</span>
+            <span class="pub-authors">S. Wang, W. Zheng, and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">Information & Computation</span> 2024</span>
+            <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0890540123001281" target="_blank" rel="noopener">Link</a>
+          </li>
+          <li>
+            <span class="pub-title">Runtime analysis of the SMS-EMOA for many-objective optimization</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">AAAI</span> 2024</span>
+            <a class="pub-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/30077" target="_blank" rel="noopener">Link</a>
+          </li>
+          <li>
+            <span class="pub-title">Mathematical runtime analysis for the non-dominated sorting genetic algorithm II (NSGA-II)</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">Artificial Intelligence</span> 2023</span>
+            <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0004370223001625" target="_blank" rel="noopener">Link</a>
+          </li>
+          <li>
+            <span class="pub-title">From understanding genetic drift to a smart-restart mechanism for estimation-of-distribution algorithms</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">JMLR</span> 2023</span>
+            <a class="pub-link" href="http://jmlr.org/papers/v24/22-0628.html" target="_blank" rel="noopener">Link</a>
+          </li>
+          <li>
+            <span class="pub-title">Theoretical analyses of multiobjective evolutionary algorithms on multimodal objectives</span>
+            <span class="pub-authors">W. Zheng and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">Evolutionary Computation</span> 2023</span>
+            <a class="pub-link" href="https://direct.mit.edu/evco/article/31/4/337/115603/Theoretical-Analyses-of-Multiobjective" target="_blank" rel="noopener">Link</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="team">
+      <div class="container">
+        <div class="section-header">
+          <h2>Team</h2>
+          <p>Principal Investigator, students, and alumni.</p>
+        </div>
+
+        <h3 class="team-subtitle">Principal Investigator</h3>
+        <div class="pi-card">
+          <div class="avatar avatar-pi">WZ</div>
+          <div class="pi-info">
+            <h4>Weijie Zheng <span class="name-cn">郑为杰</span></h4>
+            <p class="pi-role">Associate Professor</p>
+            <p class="pi-bio">
+              Weijie received his PhD from Tsinghua University and was a postdoc at Southern University of Science and Technology
+              in the group of Prof. Xin Yao. His research focuses on the theoretical analysis and design of evolutionary algorithms,
+              especially runtime analysis and multi-objective optimization theory.
+              <a href="https://zhengwj13.github.io" target="_blank" rel="noopener">Personal page →</a>
+            </p>
+          </div>
+        </div>
+
+        <h3 class="team-subtitle">PhD Students</h3>
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="avatar">ML</div>
+            <h4>Mingfeng Li <span class="name-cn">李明峰</span></h4>
+            <p class="member-role">PhD Student, 2nd Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">SG</div>
+            <h4>Songpan Gao <span class="name-cn">高松潘</span></h4>
+            <p class="member-role">Joint PhD Student, 1st Year</p>
+          </div>
+        </div>
+
+        <h3 class="team-subtitle">Master's Students</h3>
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="avatar">YG</div>
+            <h4>Yan Gao <span class="name-cn">高妍</span></h4>
+            <p class="member-role">MSc Student, 3rd Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">DZ</div>
+            <h4>Danyang Zhang <span class="name-cn">张丹洋</span></h4>
+            <p class="member-role">MSc Student, 3rd Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">RY</div>
+            <h4>Ruizhe Yao <span class="name-cn">姚睿哲</span></h4>
+            <p class="member-role">MSc Student, 2nd Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">AS</div>
+            <h4>Ao Sun <span class="name-cn">孙奥</span></h4>
+            <p class="member-role">MSc Student, 2nd Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">XT</div>
+            <h4>Xiaomeng Tang <span class="name-cn">唐潇萌</span></h4>
+            <p class="member-role">Joint MSc Student, 1st Year</p>
+          </div>
+          <div class="member-card">
+            <div class="avatar">JS</div>
+            <h4>Jianyu Shi <span class="name-cn">史建宇</span></h4>
+            <p class="member-role">Joint MSc Student, 1st Year</p>
+          </div>
+        </div>
+
+        <h3 class="team-subtitle">Undergraduate & Visitors</h3>
+        <div class="team-grid">
+          <div class="member-card">
+            <div class="avatar">JT</div>
+            <h4>Jialin Tu <span class="name-cn">涂佳林</span></h4>
+            <p class="member-role">Undergraduate, Senior Year</p>
+          </div>
+        </div>
+
+        <h3 class="team-subtitle">Alumni</h3>
+        <div class="team-grid">
+          <div class="member-card alumni">
+            <div class="avatar">RD</div>
+            <h4>Renzhong Deng <span class="name-cn">邓仁忠</span></h4>
+            <p class="member-role">MSc, Graduated</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p>Get in touch with the lab.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Email</h3>
+            <p><a href="mailto:zhengweijie@hit.edu.cn">zhengweijie@hit.edu.cn</a></p>
+          </div>
+          <div class="contact-card">
+            <h3>Address</h3>
+            <p>
+              Room 1806, Building L<br>
+              Harbin Institute of Technology, Shenzhen<br>
+              Shenzhen 518055, China
+            </p>
+          </div>
+          <div class="contact-card">
+            <h3>Links</h3>
+            <p>
+              <a href="https://zhengwj13.github.io" target="_blank" rel="noopener">PI Personal Page</a><br>
+              <a href="https://github.com/zhengwj13" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 TIO Lab — Theory of Intelligent Optimization. Harbin Institute of Technology, Shenzhen.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
