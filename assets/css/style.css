@@ -171,15 +171,6 @@ a:hover {
   display: block;
 }
 
-.hero-eyebrow {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.45em;
-  text-indent: 0.45em;
-  color: var(--color-gold-dark);
-  text-transform: uppercase;
-  margin: 0 0 10px;
-}
 
 .hero h1 {
   font-size: clamp(1.9rem, 5vw, 2.8rem);
