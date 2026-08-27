@@ -12,8 +12,10 @@ TIO Lab investigates the theoretical foundations of evolutionary computation and
 
 ## Structure
 
-- `index.html` — main page
-- `assets/css/style.css` — styles
+- `index.html` — main lab page
+- `weijie-zheng.html` — PI personal homepage (full CV, publications, service)
+- `assets/css/style.css` — global styles
+- `assets/css/page.css` — personal page styles
 - `assets/js/main.js` — mobile nav & smooth scroll
 - `assets/images/tio-logo.png` — lab logo
 
@@ -29,11 +31,12 @@ Then visit `http://localhost:8000`.
 
 ## Updating Content
 
-Most content is plain HTML and can be edited directly in `index.html`:
+Most content is plain HTML and can be edited directly:
 
-- Publications: `<section id="publications">`
-- Team members: `<section id="team">`
-- Contact info: `<section id="contact">`
+- Lab publications: `<section id="publications">` in `index.html`
+- Team members: `<section id="team">` in `index.html`
+- PI personal info & full publication list: `weijie-zheng.html`
+- Contact info: `<section id="contact">` in both pages
 
 ## License
 
