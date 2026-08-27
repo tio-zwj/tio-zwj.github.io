@@ -70,9 +70,15 @@ a:hover {
 
 .logo-link {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   text-decoration: none;
+}
+
+.logo-icon {
+  height: 32px;
+  width: auto;
+  display: block;
 }
 
 .logo-text {
@@ -161,13 +167,14 @@ a:hover {
 }
 
 .hero-logo {
-  max-width: 320px;
-  margin: 0 auto 32px;
+  max-width: 128px;
+  margin: 0 auto 28px;
 }
 
 .hero-logo img {
   width: 100%;
   height: auto;
+  display: block;
 }
 
 .hero h1 {
@@ -179,7 +186,7 @@ a:hover {
 }
 
 .hero-tagline {
-  font-size: 1.25rem;
+  font-size: 1.875rem;
   color: var(--color-gold-dark);
   font-weight: 500;
   margin: 0 0 20px;
