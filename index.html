@@ -17,14 +17,17 @@
         <img src="assets/images/tio-logo.png" alt="" class="logo-icon">
         <span class="logo-sub">Theory of Intelligent Optimization</span>
       </a>
-      <nav class="main-nav" id="mainNav">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#about">About</a>
         <a href="#publications">Publications</a>
         <a href="#team">Team</a>
+        <details class="nav-topics">
+          <summary>Topics</summary>
+          <div class="topic-menu"><a href="moea-theory/">MOEA Theory</a></div>
+        </details>
         <a href="#contact">Contact</a>
-        <a href="weijie-zheng.html">Weijie Zheng</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -97,6 +100,12 @@
             <span class="pub-authors">W. Zheng</span>
             <span class="pub-venue"><span class="venue-badge">Artificial Intelligence</span> 358: 104573, 2026</span>
             <a class="pub-link" href="https://doi.org/10.1016/j.artint.2026.104573" target="_blank" rel="noopener">DOI</a>
+          </li>
+          <li>
+            <span class="pub-title">A crowding distance that provably solves the difficulties of the NSGA-II in many-objective optimization</span>
+            <span class="pub-authors">W. Zheng, Y. Gao, and B. Doerr</span>
+            <span class="pub-venue"><span class="venue-badge">IEEE TEVC</span> 30(5): 2082–2092, 2026</span>
+            <a class="pub-link" href="https://doi.org/10.1109/TEVC.2025.3638306" target="_blank" rel="noopener">DOI</a>
           </li>
           <li>
             <span class="pub-title">Superior runtime guarantees for the MOEA/D multi-objective optimizer via weighted-sum decomposition</span>
@@ -180,7 +189,7 @@
             <h4>Weijie Zheng <span class="name-cn">郑为杰</span></h4>
             <p class="pi-role">Associate Professor</p>
             <p class="pi-bio">
-              <a href="weijie-zheng.html">Full CV & publications →</a>
+              <a href="weijie-zheng.html">Homepage</a>
             </p>
           </div>
         </div>

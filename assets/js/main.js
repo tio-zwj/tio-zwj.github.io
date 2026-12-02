@@ -1,11 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
   const navToggle = document.getElementById('navToggle');
   const mainNav = document.getElementById('mainNav');
+  const topics = mainNav && mainNav.querySelector('.nav-topics');
 
   if (navToggle && mainNav) {
     navToggle.addEventListener('click', function () {
       const isOpen = mainNav.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen && topics) topics.open = false;
     });
 
     // Close mobile nav when a link is clicked
@@ -13,7 +15,20 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function () {
         mainNav.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
+        if (topics) topics.open = false;
       });
+    });
+  }
+
+  if (topics) {
+    document.addEventListener('click', function (event) {
+      if (!topics.contains(event.target)) topics.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && topics.open) {
+        topics.open = false;
+        topics.querySelector('summary').focus();
+      }
     });
   }
 

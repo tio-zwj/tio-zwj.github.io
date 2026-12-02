@@ -18,14 +18,17 @@
         <img src="assets/images/tio-logo.png" alt="" class="logo-icon">
         <span class="logo-sub">Theory of Intelligent Optimization</span>
       </a>
-      <nav class="main-nav" id="mainNav">
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="index.html#publications">Publications</a>
         <a href="index.html#team">Team</a>
+        <details class="nav-topics">
+          <summary>Topics</summary>
+          <div class="topic-menu"><a href="moea-theory/">MOEA Theory</a></div>
+        </details>
         <a href="index.html#contact">Contact</a>
-        <a href="weijie-zheng.html" class="active">Weijie Zheng</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>

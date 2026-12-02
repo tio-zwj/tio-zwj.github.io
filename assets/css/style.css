@@ -111,6 +111,43 @@ a:hover {
   color: var(--color-gold-dark);
 }
 
+/* Expandable topic collection, shared by the lab and resource pages. */
+.nav-topics { position: relative; }
+.nav-topics summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav-topics summary::-webkit-details-marker { display: none; }
+.nav-topics summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.nav-topics[open] summary::after { transform: rotate(225deg) translate(-2px, -1px); }
+.nav-topics summary:hover, .nav-topics[open] summary { color: var(--color-gold-dark); }
+.nav-topics summary:focus-visible { outline: 2px solid var(--color-gold-dark); outline-offset: 5px; }
+.topic-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: -16px;
+  min-width: 180px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+.topic-menu a { display: block; padding: 8px 10px; white-space: nowrap; }
+.topic-menu a:hover, .topic-menu a[aria-current="page"] { color: var(--color-gold-dark); }
+
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -151,6 +188,8 @@ a:hover {
   .nav-toggle {
     display: flex;
   }
+
+  .topic-menu { position: static; margin-top: 10px; box-shadow: none; background: var(--color-bg-alt); }
 }
 
 /* Hero */

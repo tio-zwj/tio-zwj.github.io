@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A curated academic resource on runtime analysis, many-objective optimization, approximation guarantees, and knowledge transfer in modern MOEAs.">
+  <title>Theory of Modern MOEAs | TIO Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <link rel="stylesheet" href="../assets/css/moea-theory.css">
+  <link rel="canonical" href="https://tio-zwj.github.io/moea-theory/">
+</head>
+<body class="theory-page">
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="../" class="logo-link"><img src="../assets/images/tio-logo.png" alt="" class="logo-icon"><span class="logo-sub">Theory of Intelligent Optimization</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="../#about">About</a>
+        <a href="../#publications">Publications</a>
+        <a href="../#team">Team</a>
+        <details class="nav-topics">
+          <summary>Topics</summary>
+          <div class="topic-menu"><a href="./" aria-current="page">MOEA Theory</a></div>
+        </details>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">TIO Lab · Research &amp; Resources</p>
+        <h1>Theory of Modern MOEAs</h1>
+        <p class="hero-desc">Mathematical foundations of modern multiobjective evolutionary algorithms: understanding their runtime, diversity mechanisms, approximation quality, and the value of knowledge transfer.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#foundations">Explore the theory</a><a class="btn btn-secondary" href="references.bib" download>Download BibTeX</a></div>
+      </div>
+    </section>
+    <div class="container theory-layout">
+      <nav class="topic-nav" aria-label="On this page"><h2>On this page</h2><a href="#overview">Overview</a><a href="#recent-highlight">Recent Highlight</a><a href="#foundations">Foundations of Modern MOEA Theory</a><a href="#many-objective">Many-Objective Optimization</a><a href="#approximation">Approximation Guarantees</a><a href="#why-moeas">Why Use MOEAs?</a><a href="#multitask">Evolutionary Multitask Multiobjective Optimization</a><a href="#teaching">Tutorials and Teaching Materials</a><a href="#references">Selected References</a></nav>
+      <div class="theory-content">
+        <section class="topic-section" id="overview">
+          <h2>Overview</h2>
+          <p>Why do algorithms such as NSGA-II, NSGA-III, SMS-EMOA, SPEA2, and MOEA/D work, and when can they fail? This resource brings together representative mathematical analyses from our group and the wider research community, with an emphasis on algorithms used in practice.</p>
+          <p>Our focus is on rigorous runtime bounds, the preservation of useful solutions, and the quality of a finite approximation to a Pareto front. The reading paths below connect foundational analyses with recent results on many objectives, problem structure, and multitask optimization.</p>
+          <p class="scope-note">The guarantees discussed here apply to the specific algorithm variants, benchmarks, and parameter regimes in the cited papers. They do not establish universal superiority on arbitrary optimization problems.</p>
+        </section>
+        <section class="topic-section" id="recent-highlight">
+          <h2>Recent Highlight</h2>
+          <article class="recent-highlight" aria-labelledby="highlight-paper-title">
+            <p class="highlight-label">2027 IEEE TEVC Outstanding Paper Award</p>
+            <h3 id="highlight-paper-title">Runtime Analysis for the NSGA-II: Proving, Quantifying, and Explaining the Inefficiency for Many Objectives</h3>
+            <p class="highlight-citation">Weijie Zheng and Benjamin Doerr<br><em>IEEE Transactions on Evolutionary Computation</em> 28(5): 1442–1454, October 2024.</p>
+            <p>This work explains why classic NSGA-II can struggle to cover the full Pareto front in many-objective optimization, even on simple benchmarks. It identifies a limitation of objective-wise crowding-distance computation, providing insights for subsequent algorithmic improvements such as <a href="#ref-ZGD26">truthful crowding distance</a>.</p>
+            <p>The award will be presented during <strong>IEEE CEC 2027</strong>.</p>
+            <p class="highlight-links"><a href="https://doi.org/10.1109/TEVC.2023.3320278">Paper</a> · <a href="https://cis.ieee.org/awards/cis-award-recipients">IEEE official award announcement</a></p>
+          </article>
+        </section>
+        <section class="topic-section" id="foundations">
+          <h2>Foundations of Modern MOEA Theory</h2>
+          <p>The first mathematical runtime analysis of NSGA-II, presented in <a href="#ref-ZD23">Zheng and Doerr (Artificial Intelligence, 2023)</a>, established rigorous runtime guarantees on OneMinMax and LeadingOnesTrailingZeroes and clarified the role of population size (conference version: <a href="#ref-ZLD22">Zheng, Liu, and Doerr, AAAI 2022</a>).</p>
+          <p>A key analytical idea in the first mathematical runtime analysis of NSGA-II was to first establish conditions under which environmental selection preserves already discovered Pareto-optimal objective vectors, and then build upon this preservation property to derive runtime guarantees for covering the Pareto front. Similar analytical approaches have subsequently been used to establish runtime guarantees for other modern MOEAs, including NSGA-III (<a href="#ref-WD23">IJCAI 2023</a>; <a href="#ref-ODNS24">GECCO 2024</a>), SMS-EMOA (<a href="#ref-BZLQ23">IJCAI 2023</a>; <a href="#ref-ZD24SMS">AAAI 2024</a>), and SPEA2 (<a href="#ref-RBLQ24">PPSN 2024</a>), with preservation arguments adapted to their respective environmental selection mechanisms.</p>
+        </section>
+        <section class="topic-section" id="many-objective">
+          <h2>Many-Objective Optimization</h2>
+          <p>Increasing the number of objectives changes the geometry of nondominated populations. Classic crowding distance treats objectives separately; for three or more objectives, a small value need not mean that another solution is nearby in objective space. <a href="#ref-ZD24">Zheng and Doerr (TEVC 2024)</a> quantify how this can obstruct full-front coverage.</p>
+          <p><strong>Truthful crowding distance</strong> restores the implication that a small distance indicates a nearby objective vector. The resulting NSGA-II variant has provable runtime guarantees on the analysed many-objective OneMinMax, COCZ, LOTZ, and OneJumpZeroJump benchmarks. Read <a href="#ref-ZGD26">Zheng, Gao, and Doerr (TEVC 2026)</a> for the definitions and parameter conditions.</p>
+          <p><a href="#ref-WD23">Reference-point selection in NSGA-III</a>, with <a href="#ref-ODNS24">runtime guarantees for many objectives</a>, and <a href="#ref-ZD24SMS">hypervolume contributions in SMS-EMOA</a> provide complementary ways to maintain diversity. These results explain particular mechanisms and benchmark separations, rather than ranking all algorithms on all many-objective problems.</p>
+        </section>
+        <section class="topic-section" id="approximation">
+          <h2>Approximation Guarantees</h2>
+          <p>When the Pareto front is too large to store, the central question is how well a limited population represents it. Maximum empty intervals and additive approximation are two useful measures; their guarantees concern different settings and should be read with their assumptions.</p>
+          <div class="guarantee-wrap"><table class="guarantee-table">
+            <caption>Representative guarantees and the settings in which they are proved</caption>
+            <thead><tr><th scope="col">Algorithm</th><th scope="col">Theoretical insight</th><th scope="col">Reading</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">NSGA-II</th><td>On biobjective OneMinMax, updating crowding distances during survival selection, or using a steady-state variant, yields constant-factor bounds on the maximum empty interval.</td><td><a href="#ref-ZD25">Zheng and Doerr (TEVC 2025)</a><br>Extended from <a href="#ref-ZD22Approx">GECCO 2022</a>.</td></tr>
+              <tr><th scope="row">NSGA-III</th><td>OneMinMax approximation depends on the number of reference points and its relation to population size.</td><td><a href="#ref-DZD25">Deng et al. (2025)</a></td></tr>
+              <tr><th scope="row">SMS-EMOA</th><td>On LargeFront, the analysed variant obtains additive approximations in polynomial expected runtime, alongside other modern MOEAs.</td><td><a href="#ref-LZZD25">Li, Zhang, Zheng, and Doerr (NeurIPS 2025)</a></td></tr>
+              <tr><th scope="row">SPEA2</th><td>A simple steady-state variant computes optimal OneMinMax approximations in polynomial time; LargeFront also admits polynomial-time additive approximation results.</td><td><a href="#ref-ADKL25">Alghouass et al. (2025)</a>; <a href="#ref-LZZD25">Li, Zhang, Zheng, and Doerr (NeurIPS 2025)</a></td></tr>
+              <tr><th scope="row">MOEA/D</th><td>Approximation guarantees for the decomposition-based MOEA/D optimizer.</td><td><a href="#ref-TZD27">Tu, Zheng, and Doerr</a><br>AAAI 2027, accepted</td></tr>
+            </tbody>
+          </table></div>
+          <p class="scope-note">“NSGA-II” in the LargeFront comparison uses current crowding distance. Results for modified selection schemes should not be attributed without qualification to classic NSGA-II.</p>
+        </section>
+        <section class="topic-section" id="why-moeas">
+          <h2>Why Use MOEAs?</h2>
+          <h3>Advantages over scalarization and constraint-based approaches</h3>
+          <p><a href="#ref-Z26">Zheng’s Artificial Intelligence 2026 paper</a> studies OneMaxMin with a parameter controlling the degree of conflict. It compares MOEAs with weighted-sum scalarization and the ε-constraint approach and proves advantages under the studied models.</p>
+          <p>In particular, for conflict parameter k &gt; 2, selecting one global optimum for each chosen weight does not recover the full Pareto front. This is a precise limitation of that scalarization model; it does not rule out every scalarization-based search method or every approximation objective.</p>
+          <h3>Advantages of modern diversity mechanisms</h3>
+          <p><a href="#ref-LZZD25">Li, Zhang, Zheng, and Doerr (NeurIPS 2025)</a> proves that NSGA-II with current crowding distance, NSGA-III, SMS-EMOA, and SPEA2 can obtain additive approximations on LargeFront in polynomial expected runtime, in contrast to the known exponential difficulty of GSEMO for the same task. Diversity mechanisms can therefore have a mathematically provable value beyond dominance alone.</p>
+        </section>
+        <section class="topic-section" id="multitask">
+          <h2>Evolutionary Multitask Multiobjective Optimization</h2>
+          <p>Can solving related tasks together make multiobjective optimization faster? <a href="#ref-ZZ26">Zhang and Zheng (2026)</a> analyses the multiobjective multifactorial evolutionary algorithm (MO-MFEA) on pairs of biobjective tasks.</p>
+          <p>The analysis shows how cross-task knowledge transfer can accelerate optimization on selected task pairs involving OneMinMax and OneJumpZeroJump, and LOTZ and DLTB. These benchmark results give mathematical evidence for beneficial transfer; they do not imply that transfer is helpful for arbitrary task pairs.</p>
+          <p class="scope-note">Status: publicly available preprint (2026).</p>
+        </section>
+        <section class="topic-section" id="teaching">
+          <h2>Tutorials and Teaching Materials</h2>
+          <h3>GECCO 2024 · Evolutionary Multiobjective Optimization (EMO)</h3>
+          <p>Jointly taught by Joshua Knowles and Weijie Zheng, this tutorial connects EMO fundamentals with modern theoretical results, diversity and archiving, performance assessment, decomposition, and decision making.</p>
+          <p><a href="https://gecco-2024.sigevo.org/Tutorials.html">Official GECCO 2024 tutorial programme</a> · <a href="https://doi.org/10.1145/3638530.3648415">Published tutorial material</a></p>
+        </section>
+        <section class="topic-section" id="references">
+          <h2>Selected References</h2>
+          <p>A thematic reading list, including work from TIO Lab and other research groups. Conference and journal versions are listed separately where relevant.</p>
+          <p><a class="btn btn-secondary" href="references.bib" download>Download references.bib</a></p>
+          <h3>Runtime foundations</h3><ol class="reference-list"><li id="ref-ZD23"><span class="reference-title">Mathematical runtime analysis for the non-dominated sorting genetic algorithm II (NSGA-II)</span><span class="reference-details">Weijie Zheng, Benjamin Doerr.<br>Artificial Intelligence 325, 104016, 2023.</span><span class="reference-links"><a href="https://doi.org/10.1016/j.artint.2023.104016">DOI</a> <a href="https://arxiv.org/abs/2112.08581">arXiv</a></span></li><li id="ref-ZLD22"><span class="reference-title">A First Mathematical Runtime Analysis of the Non-dominated Sorting Genetic Algorithm II (NSGA-II)</span><span class="reference-details">Weijie Zheng, Yufei Liu, Benjamin Doerr.<br>Proceedings of the AAAI Conference on Artificial Intelligence 36(9), 10408–10416, 2022.</span><span class="reference-links"><a href="https://doi.org/10.1609/aaai.v36i9.21283">DOI</a></span></li><li id="ref-WD23"><span class="reference-title">A Mathematical Runtime Analysis of the Non-dominated Sorting Genetic Algorithm III (NSGA-III)</span><span class="reference-details">Simon Wietheger, Benjamin Doerr.<br>Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence, 5657–5665, 2023.</span><span class="reference-links"><a href="https://doi.org/10.24963/ijcai.2023/628">DOI</a> <a href="https://ijcai.org/proceedings/2023/628">Proceedings</a></span></li><li id="ref-ODNS24"><span class="reference-title">Runtime Analyses of NSGA-III on Many-Objective Problems</span><span class="reference-details">Andre Opris, Duc-Cuong Dang, Frank Neumann, Dirk Sudholt.<br>Proceedings of the Genetic and Evolutionary Computation Conference, 1596–1604, 2024.</span><span class="reference-links"><a href="https://doi.org/10.1145/3638529.3654218">DOI</a> <a href="https://arxiv.org/abs/2404.11433">arXiv</a></span></li><li id="ref-BZLQ23"><span class="reference-title">Stochastic Population Update Can Provably Be Helpful in Multi-Objective Evolutionary Algorithms</span><span class="reference-details">Chao Bian, Yawen Zhou, Miqing Li, Chao Qian.<br>Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence, 5513–5521, 2023.</span><span class="reference-links"><a href="https://doi.org/10.24963/ijcai.2023/612">DOI</a> <a href="https://ijcai.org/proceedings/2023/612">Proceedings</a></span></li><li id="ref-RBLQ24"><span class="reference-title">A First Running Time Analysis of the Strength Pareto Evolutionary Algorithm 2 (SPEA2)</span><span class="reference-details">Shengjie Ren, Chao Bian, Miqing Li, Chao Qian.<br>Parallel Problem Solving from Nature – PPSN XVIII, Part III, 295–312, 2024.</span><span class="reference-links"><a href="https://doi.org/10.1007/978-3-031-70071-2_19">DOI</a> <a href="https://arxiv.org/abs/2406.16116">arXiv</a></span></li></ol>
+<h3>Many objectives and diversity mechanisms</h3><ol class="reference-list"><li id="ref-ZD24"><span class="reference-title">Runtime Analysis for the NSGA-II: Proving, Quantifying, and Explaining the Inefficiency for Many Objectives</span><span class="reference-details">Weijie Zheng, Benjamin Doerr.<br>IEEE Transactions on Evolutionary Computation 28(5), 1442–1454, 2024.</span><span class="reference-links"><a href="https://doi.org/10.1109/TEVC.2023.3320278">DOI</a> <a href="https://arxiv.org/abs/2211.13084">arXiv</a></span></li><li id="ref-ZGD26"><span class="reference-title">A Crowding Distance That Provably Solves the Difficulties of the NSGA-II in Many-Objective Optimization</span><span class="reference-details">Weijie Zheng, Yan Gao, Benjamin Doerr.<br>IEEE Transactions on Evolutionary Computation 30(5), 2082–2092, 2026.</span><span class="reference-links"><a href="https://doi.org/10.1109/TEVC.2025.3638306">DOI</a></span></li><li id="ref-ZD24SMS"><span class="reference-title">Runtime Analysis of the SMS-EMOA for Many-Objective Optimization</span><span class="reference-details">Weijie Zheng, Benjamin Doerr.<br>Proceedings of the AAAI Conference on Artificial Intelligence 38(18), 20874–20882, 2024.</span><span class="reference-links"><a href="https://doi.org/10.1609/aaai.v38i18.30077">DOI</a> <a href="https://ojs.aaai.org/index.php/AAAI/article/view/30077">Proceedings</a></span></li></ol>
+<h3>Approximation guarantees</h3><ol class="reference-list"><li id="ref-ZD25"><span class="reference-title">Approximation Guarantees for the Nondominated Sorting Genetic Algorithm II (NSGA-II)</span><span class="reference-details">Weijie Zheng, Benjamin Doerr.<br>IEEE Transactions on Evolutionary Computation 29(4), 891–905, 2025.</span><span class="reference-links"><a href="https://doi.org/10.1109/TEVC.2024.3402996">DOI</a> <a href="https://arxiv.org/abs/2203.02693">arXiv</a></span></li><li id="ref-ZD22Approx"><span class="reference-title">Better approximation guarantees for the NSGA-II by using the current crowding distance</span><span class="reference-details">Weijie Zheng, Benjamin Doerr.<br>Proceedings of the Genetic and Evolutionary Computation Conference, 611–619, 2022.</span><span class="reference-links"><a href="https://doi.org/10.1145/3512290.3528847">DOI</a></span></li><li id="ref-DZD25"><span class="reference-title">The First Theoretical Approximation Guarantees for the Non-Dominated Sorting Genetic Algorithm III (NSGA-III)</span><span class="reference-details">Renzhong Deng, Weijie Zheng, Benjamin Doerr.<br>Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence, 8867–8875, 2025.</span><span class="reference-links"><a href="https://doi.org/10.24963/ijcai.2025/986">DOI</a> <a href="https://ijcai.org/proceedings/2025/986">Proceedings</a></span></li><li id="ref-ADKL25"><span class="reference-title">Proven Approximation Guarantees in Multi-Objective Optimization: SPEA2 Beats NSGA-II</span><span class="reference-details">Yasser Alghouass, Benjamin Doerr, Martin S. Krejca, Mohammed Lagmah.<br>Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence, 8833–8841, 2025.</span><span class="reference-links"><a href="https://doi.org/10.24963/ijcai.2025/982">DOI</a> <a href="https://ijcai.org/proceedings/2025/982">Proceedings</a></span></li><li id="ref-LZZD25"><span class="reference-title">Why Popular MOEAs Are Popular: Proven Advantages in Approximating the Pareto Front</span><span class="reference-details">Mingfeng Li, Qiang Zhang, Weijie Zheng, Benjamin Doerr.<br>Advances in Neural Information Processing Systems 38, 2025.</span><span class="reference-links"><a href="https://doi.org/10.52202/085713-4037">DOI</a> <a href="https://papers.neurips.cc/paper_files/paper/2025/hash/af2df67c0d2f9c9a950278acf3965ffc-Abstract-Conference.html">Proceedings</a></span></li><li id="ref-TZD27"><span class="reference-title">Proven Approximation Guarantees for the MOEA/D Multi-Objective Optimizer</span><span class="reference-details">Jialin Tu, Weijie Zheng, Benjamin Doerr.<br>AAAI Conference on Artificial Intelligence, 2027. Accepted.</span></li></ol>
+<h3>Problem structure and cross-task transfer</h3><ol class="reference-list"><li id="ref-Z26"><span class="reference-title">Proven advantage of multiobjective evolutionary algorithms for problems with different degrees of conflict</span><span class="reference-details">Weijie Zheng.<br>Artificial Intelligence 358, 104573, 2026.</span><span class="reference-links"><a href="https://doi.org/10.1016/j.artint.2026.104573">DOI</a></span></li><li id="ref-ZZ26"><span class="reference-title">First Mathematical Runtime Analyses of Evolutionary Multitask Multi-Objective Optimization</span><span class="reference-details">Danyang Zhang, Weijie Zheng.<br>arXiv preprint arXiv:2610.21311, 2026. Preprint</span><span class="reference-links"><a href="https://arxiv.org/abs/2610.21311">arXiv</a></span></li></ol>
+<h3>Tutorial</h3><ol class="reference-list"><li id="ref-KZ24"><span class="reference-title">Evolutionary Multiobjective Optimization (EMO)</span><span class="reference-details">Joshua Knowles, Weijie Zheng.<br>Proceedings of the Genetic and Evolutionary Computation Conference Companion, 1432–1459, 2024.</span><span class="reference-links"><a href="https://doi.org/10.1145/3638530.3648415">DOI</a></span></li></ol>
+          <p class="scope-note">Publication metadata and public links checked on 1 December 2026.</p>
+          <p>Corrections and suggestions: <a href="mailto:zhengweijie@hit.edu.cn">zhengweijie@hit.edu.cn</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container"><p>&copy; 2026 TIO Lab — Theory of Intelligent Optimization. Harbin Institute of Technology, Shenzhen.</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

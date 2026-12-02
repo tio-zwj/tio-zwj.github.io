@@ -1,0 +1,67 @@
+/* Topic-specific styles; shared typography, colours, navigation and footer
+   remain in style.css. */
+.theory-page section[id], .theory-page li[id] { scroll-margin-top: 90px; }
+.theory-page .hero { text-align: left; padding: 64px 0 56px; }
+.theory-page .hero h1 { max-width: 850px; }
+.theory-page .hero-desc { margin: 16px 0 26px; max-width: 780px; }
+.theory-page .hero-actions { justify-content: flex-start; }
+.eyebrow { color: var(--color-gold-dark); font-weight: 600; margin: 0 0 12px; }
+.theory-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; padding-top: 48px; padding-bottom: 64px; }
+.topic-nav { align-self: start; position: sticky; top: 96px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg-alt); }
+.topic-nav h2 { margin: 0 0 12px; font-size: 1rem; color: var(--color-navy); }
+.topic-nav a { display: block; padding: 6px 0; font-size: .9rem; line-height: 1.5; }
+.theory-content { min-width: 0; }
+.topic-section { margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--color-border); }
+.topic-section:last-child { margin-bottom: 0; border-bottom: 0; }
+.topic-section h2 { color: var(--color-navy); font-size: 1.7rem; line-height: 1.3; margin: 0 0 18px; }
+.topic-section h3 { color: var(--color-navy); font-size: 1.12rem; margin: 26px 0 10px; }
+.topic-section p { margin: 0 0 16px; }
+.topic-section a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+.scope-note { color: var(--color-text-light); font-size: .94rem; }
+.reading-links { padding-left: 22px; }
+.reading-links li { margin: 8px 0; }
+.guarantee-wrap { overflow-x: auto; }
+.guarantee-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.guarantee-table caption { text-align: left; color: var(--color-text-light); margin-bottom: 14px; }
+.guarantee-table th, .guarantee-table td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--color-border); }
+.guarantee-table th { color: var(--color-navy); background: var(--color-bg-alt); }
+.guarantee-table th:first-child { width: 20%; }
+.reference-list { padding-left: 24px; }
+.reference-list li { padding: 0 0 20px 6px; line-height: 1.65; }
+.reference-title { font-weight: 600; }
+.reference-details, .reference-links { display: block; }
+.reference-details { color: var(--color-text-light); font-size: .94rem; }
+.reference-links { font-size: .9rem; margin-top: 4px; }
+.reference-links a + a { margin-left: 12px; }
+.skip-link { position: absolute; left: 16px; top: -100px; z-index: 200; padding: 12px; background: white; }
+.skip-link:focus { top: 8px; }
+.theory-page a:focus-visible, .theory-page button:focus-visible { outline: 3px solid var(--color-gold-dark); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .theory-layout { grid-template-columns: 1fr; gap: 32px; }
+  .topic-nav { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .topic-nav h2 { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .theory-page .hero { padding: 42px 0; }
+  .theory-layout { padding-top: 28px; }
+  .topic-nav { display: block; }
+  .topic-section h2 { font-size: 1.5rem; }
+  .guarantee-table th, .guarantee-table td { padding: 12px 8px; }
+  .guarantee-table, .guarantee-table tbody, .guarantee-table tr,
+  .guarantee-table td, .guarantee-table th[scope="row"] { display: block; }
+  .guarantee-table caption { display: block; }
+  .guarantee-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guarantee-table tr { border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: 16px; overflow: hidden; }
+  .guarantee-table th[scope="row"] { width: auto; }
+  .guarantee-table td { border: 0; }
+  .guarantee-table td:last-child { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* A compact, renewable academic news item using the existing site palette. */
+.recent-highlight { padding: 22px 24px; border-left: 3px solid var(--color-gold); background: var(--color-bg-alt); }
+.recent-highlight h3 { margin: 0 0 12px; }
+.recent-highlight .highlight-label { color: var(--color-gold-dark); font-size: .94rem; font-weight: 600; margin-bottom: 12px; }
+.highlight-citation { color: var(--color-text-light); font-size: .94rem; }
+.recent-highlight .highlight-links { margin-bottom: 0; font-size: .94rem; }
+@media (max-width: 520px) { .recent-highlight { padding: 18px; } }
